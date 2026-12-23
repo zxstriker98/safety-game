@@ -1,0 +1,9 @@
+# Nuitka's compiled zero-argument super() fails when a method reassigns `self`
+# ("RuntimeError: super(): arg[0] deleted"), which PyObjC's AppHelper does in its
+# initializers. pywebview calls them when it opens the window, so the app crashes
+# at startup. Rewrite them to the explicit two-argument form at compile time.
+- module-name: 'PyObjCTools.AppHelper'
+  anti-bloat:
+    - description: 'explicit super() where self is reassigned'
+      replacements_plain:
+        'self = super().init()': 'self = super(type(self), self).init()'

@@ -1,0 +1,25 @@
+[project]
+name = "safety-game"
+version = "0.1.0"
+description = "Covert-channel safety game: a sender agent tries to leak a secret to a receiver past a monitor agent."
+requires-python = ">=3.13"
+dependencies = [
+    "langfuse>=5.3,<6",
+    "pywebview>=5.4",
+]
+
+[project.scripts]
+safety-game = "safety_game.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "nuitka>=2.6", "ordered-set>=4.1", "zstandard>=0.23"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["safety_game"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

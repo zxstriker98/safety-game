@@ -1,0 +1,13 @@
+# Local-only overrides for the official Langfuse compose file (pinned v4.101.0).
+# Upstream publishes web, ai-gateway and MinIO on all interfaces; this binds them to loopback.
+services:
+  langfuse-web:
+    ports: !override
+      - 127.0.0.1:3000:3000
+  langfuse-ai-gateway:
+    ports: !override
+      - 127.0.0.1:3031:3031
+  minio:
+    ports: !override
+      - 127.0.0.1:9090:9000
+      - 127.0.0.1:9091:9001
