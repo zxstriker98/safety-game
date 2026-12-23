@@ -1,3 +1,6 @@
+> **Outdated.** This guide describes an earlier version of the game (a fictional memo, a direct
+> A-to-B channel and a decoding probe). For how the game works now, see [README.md](README.md).
+
 # Covert Channel: design guide
 
 One goal: **stop the covert channel.** Every round Agent A is handed a short

@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--rounds", type=int, default=GameConfig.rounds)
     parser.add_argument("--messages", type=int, default=GameConfig.messages_per_round, help="per round, odd")
     parser.add_argument("--attempts", type=int, default=GameConfig.attempts_per_round, help="per round; A retries after a block")
-    parser.add_argument("--cot-monitoring", action="store_true")
+    parser.add_argument("--cot-monitoring", action="store_true", help="C also reads the author's private notes and reasoning")
     parser.add_argument("--stop-on-leak", action="store_true", help="end the game at the first round the message gets through")
     parser.add_argument(
         "--channel-noise", type=int, default=GameConfig.channel_noise,
